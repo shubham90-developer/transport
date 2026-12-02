@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Nunito_Sans } from "next/font/google";
 import { Suspense } from "react";
 import { ToastContainer } from "react-toastify";
-import "./style/globals.css";
+import "./globals.css";
 import TopBar from "./components/TopBar";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
