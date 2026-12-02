@@ -1,9 +1,9 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
 
+  // Used when you build on your PC (Turbopack). Needed for Tailwind v4 locally.
   turbopack: {
     rules: {
       "*.css": {
@@ -14,10 +14,12 @@ const nextConfig: NextConfig = {
   },
 
   images: {
+    // The old Hostinger server can't load the native image optimizer (sharp),
+    // so images are served as-is.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
-        // replace with the domain your logo and images come from
         hostname: "res.cloudinary.com",
       },
     ],
